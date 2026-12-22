@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="JavaWithVicky interview studio — company-wise Java interviews, model answers, coding and live mock practice.">
+<title>JavaWithVicky | Interview Studio</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="logo"><span>{</span>J<span>}</span></div><div><b>Java<span>WithVicky</span></b><small>INTERVIEW STUDIO</small></div></div>
+<button class="mobile-close icon-btn" id="close-nav" aria-label="Close navigation">×</button>
+<nav class="navigation" aria-label="Main navigation">
+<p class="nav-label">PREPARE</p>
+<button class="nav-link active" data-view="dashboard"><span class="nav-icon">◈</span> Overview</button>
+<button class="nav-link" data-view="bank"><span class="nav-icon">▤</span> Question bank <span id="nav-count" class="nav-count"></span></button>
+<button class="nav-link" data-view="coding"><span class="nav-icon code-icon">&lt;/&gt;</span> Coding practice</button>
+<button class="nav-link" data-view="mock"><span class="nav-icon">◉</span> Mock interview</button>
+<p class="nav-label second">YOUR WORKSPACE</p>
+<button class="nav-link" data-view="saved"><span class="nav-icon">☆</span> Saved questions</button>
+<button class="nav-link" data-view="manage"><span class="nav-icon">⊞</span> Manage questions</button>
+<button class="nav-link" data-view="history"><span class="nav-icon">▥</span> Interview history</button>
+</nav>
+<div class="side-bottom"><div class="side-progress"><div class="side-progress-head"><span>Preparation progress</span><strong id="side-percent">0%</strong></div><div class="track"><div id="side-fill"></div></div><small id="side-count">0 questions mastered</small></div><div class="profile"><div class="profile-avatar">V</div><div><strong>Vicky</strong><small>Senior Java preparation</small></div></div></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="top-left"><button id="mobile-menu" class="icon-btn menu-btn" aria-label="Open navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div></div><div class="top-right"><button class="search-launch" id="search-launch" aria-label="Search questions"><span>⌕</span><span>Search questions</span><kbd>/</kbd></button><button class="btn primary top-add" id="top-add"><span>＋</span> Add question</button></div></header>
+<main id="content" tabindex="-1"></main>
+<footer class="footer"><span>JavaWithVicky · Learn. Practise. Crack Your Interview.</span><button id="source-link" class="text-link">Source &amp; technical references</button></footer>
+</div></div>
+<dialog id="editor-dialog"><div class="dialog-header"><div><h2 id="editor-title">Add a question</h2><p>Customize your personal interview bank.</p></div><button class="icon-btn" data-close="editor-dialog" aria-label="Close editor">×</button></div>
+<form id="editor-form">
+<input type="hidden" id="edit-id">
+<div class="field"><label for="question-input">Interview question</label><textarea id="question-input" required rows="3" maxlength="1200" placeholder="e.g. How does Spring Boot auto-configuration work?"></textarea></div>
+<div class="form-grid"><div class="field"><label for="topic-input">Topic</label><input id="topic-input" list="topic-options" maxlength="80" required placeholder="Core Java"><datalist id="topic-options"></datalist></div><div class="field"><label for="level-input">Practice type</label><select id="level-input"><option>Core</option><option>Senior</option><option>Coding</option></select></div></div>
+<div class="field"><label for="company-input">Company / interview</label><select id="company-input" multiple size="5"></select><small>Optional — Ctrl/click or use your device’s multi-select to choose more than one. Custom questions can be left unassigned.</small></div>
+<div class="field"><label for="extra-company">New company name (optional)</label><input id="extra-company" maxlength="100" placeholder="e.g. Your next interview company"></div>
+<div class="field"><label for="answer-input">Detailed model answer</label><textarea id="answer-input" required rows="7" maxlength="18000" placeholder="Explain the approach, how it works, example and trade-offs."></textarea></div>
+<div class="field"><label for="keywords-input">Key concepts (comma separated)</label><input id="keywords-input" maxlength="500" placeholder="e.g. proxies, rollback, propagation"><small>Used for approximate concept matching in mock interviews.</small></div>
+<div class="field"><label for="code-input">Reference code (optional)</label><textarea id="code-input" rows="5" maxlength="18000" class="monospace" placeholder="Add example Java code here"></textarea></div>
+<div class="dialog-actions"><button type="button" class="btn secondary" data-close="editor-dialog">Cancel</button><button type="submit" class="btn primary">Save question</button></div>
+</form></dialog>
+<dialog id="source-dialog"><div class="dialog-header"><div><h2>Source &amp; reference guide</h2><p>Learn from the question bank, then deepen your understanding.</p></div><button class="icon-btn" data-close="source-dialog" aria-label="Close">×</button></div><div class="sources"><p>Based on the uploaded 21-page <strong>companywise_interview_questions.pdf</strong>. Repeated questions are consolidated, with company associations preserved; related subquestions have been combined into fuller answers. Company labels come from the supplied PDF and are not independently verified interview reports.</p><p>Model answers are prepared as study examples, not claims about your experience. Code snippets are reference examples, not automatically compiled or executed. Mock interview evaluation uses local keyword matching, not a live AI service.</p><h3>Technical references</h3><a href="https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html" target="_blank" rel="noopener">Oracle — Java virtual threads</a><a href="https://docs.spring.io/spring-boot/reference/security/oauth2.html" target="_blank" rel="noopener">Spring Boot — OAuth2 resource server</a><a href="https://docs.spring.io/spring-security/reference/servlet/oauth2/" target="_blank" rel="noopener">Spring Security — OAuth 2.0</a><a href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener">Apache Kafka documentation</a><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener">AWS — transactional outbox pattern</a><a href="https://docs.cloud.google.com/deploy/docs/deployment-strategies/canary/cloud-run" target="_blank" rel="noopener">Google Cloud — Cloud Run canary deployments</a><p>Custom questions, bookmarks, scores and progress are saved in this browser only. Export a JSON backup from Manage questions before clearing site data or switching devices.</p></div><div class="dialog-actions"><button class="btn primary" data-close="source-dialog">Done</button></div></dialog>
+<input id="import-file" type="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="app-meta">{"name":"JavaWithVicky Interview Studio"}</script>
+</body>
+</html>
